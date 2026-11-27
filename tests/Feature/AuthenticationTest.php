@@ -2,9 +2,12 @@
 
 use Illuminate\Support\Facades\Storage;
 use League\Flysystem\UnableToReadFile;
+use Maize\BlobStorage\Credentials\EntraIdCredentials;
 use Maize\BlobStorage\Exceptions\EntraIdAuthenticationException;
+use Maize\BlobStorage\Saloon\Connectors\EntraIdConnector;
 use Maize\BlobStorage\Saloon\Requests\AcquireTokenRequest;
 use Maize\BlobStorage\Saloon\Requests\GetBlob;
+use Maize\BlobStorage\Services\EntraIdTokenProvider;
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\Request;
@@ -73,4 +76,41 @@ it('appends the SAS token to every request', function () {
             && $uri->getQuery() === 'sv=2022-11-02&ss=b&sig=abc%2B123'
             && ! $response->getPsrRequest()->hasHeader('Authorization');
     });
+});
+
+it('acquires a new token after clearing the cached one', function () {
+    $mock = MockClient::global([
+        AcquireTokenRequest::class => MockResponse::make(['access_token' => 'token-123', 'expires_in' => 3599]),
+        GetBlob::class => MockResponse::make('content'),
+    ]);
+
+    $disk = Storage::disk('azure-entra');
+    $disk->get('a.txt');
+
+    /** @var EntraIdCredentials $credentials */
+    $credentials = $disk->getClient()->getConnector()->getCredentials();
+    $credentials->tokenProvider->clearToken();
+
+    $disk->get('b.txt');
+
+    $mock->assertSentCount(2, AcquireTokenRequest::class);
+});
+
+it('does not cache failed token responses', function () {
+    MockClient::global([
+        MockResponse::make(['error' => 'invalid_client'], 401),
+        MockResponse::make(['access_token' => 'token-456', 'expires_in' => 3599]),
+        MockResponse::make('content'),
+    ]);
+
+    $provider = new EntraIdTokenProvider(
+        connector: new EntraIdConnector('tenant-id'),
+        cache: cache()->store(),
+        clientId: 'client-id',
+        clientSecret: 'client-secret',
+    );
+
+    expect(fn () => $provider->getAccessToken())->toThrow(EntraIdAuthenticationException::class)
+        ->and($provider->getAccessToken())->toBe('token-456')
+        ->and($provider->getAccessToken())->toBe('token-456');
 });

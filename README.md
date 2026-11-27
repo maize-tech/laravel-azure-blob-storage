@@ -99,7 +99,13 @@ AZURE_CLIENT_SECRET=your-client-secret
 
 The App Registration needs a data-plane role on the storage account or container, such as **Storage Blob Data Contributor**. A management role like *Contributor* is **not** enough.
 
-Access tokens are cached in the default cache store for their whole lifetime, minus a 5 minute margin. Use `cache_store` to pick another store. For sovereign clouds, set `authority_host` (for example `https://login.microsoftonline.us`) together with the matching `endpoint`.
+Access tokens are cached for 55 minutes (tokens are valid for at least 60 minutes) with the [Saloon cache plugin](https://docs.saloon.dev/installable-plugins/caching-responses), in the default cache store. Use `cache_store` to pick another store. If a token gets revoked, clear it so the next request acquires a new one:
+
+```php
+Storage::disk('azure')->getClient()->getConnector()->getCredentials()->tokenProvider->clearToken();
+```
+
+For sovereign clouds, set `authority_host` (for example `https://login.microsoftonline.us`) together with the matching `endpoint`.
 
 ### SAS token
 
@@ -213,7 +219,7 @@ composer test
 The integration tests run against [Azurite](https://github.com/Azure/Azurite) and are skipped when it is not running:
 
 ```bash
-npx azurite-blob --inMemoryPersistence --blobHost 127.0.0.1 --blobPort 10000
+npx --package=azurite azurite-blob --inMemoryPersistence --blobHost 127.0.0.1 --blobPort 10000
 composer test
 ```
 
