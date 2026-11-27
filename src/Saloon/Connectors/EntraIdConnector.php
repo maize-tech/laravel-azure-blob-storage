@@ -1,6 +1,6 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Saloon\Connectors;
+namespace Maize\BlobStorage\Saloon\Connectors;
 
 use Saloon\Http\Connector;
 use Saloon\Traits\Plugins\AcceptsJson;

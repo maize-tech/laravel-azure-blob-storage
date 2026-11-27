@@ -1,6 +1,6 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Data;
+namespace Maize\BlobStorage\Data;
 
 use DateTimeImmutable;
 use SimpleXMLElement;

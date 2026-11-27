@@ -1,9 +1,9 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Saloon\Connectors;
+namespace Maize\BlobStorage\Saloon\Connectors;
 
-use EnricoDeLazzari\BlobStorage\Credentials\Credentials;
-use EnricoDeLazzari\BlobStorage\Credentials\QueryString;
+use Maize\BlobStorage\Credentials\Credentials;
+use Maize\BlobStorage\Credentials\QueryString;
 use Psr\Http\Message\RequestInterface;
 use Saloon\Http\Connector;
 use Saloon\Http\PendingRequest;

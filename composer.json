@@ -1,5 +1,5 @@
 {
-    "name": "enricodelazzari/laravel-blob-storage",
+    "name": "maize-tech/laravel-blob-storage",
     "description": "Laravel filesystem driver for Azure Blob Storage, built on the Blob Storage REST API",
     "keywords": [
         "laravel",
@@ -11,7 +11,7 @@
         "flysystem",
         "entra-id"
     ],
-    "homepage": "https://github.com/enricodelazzari/laravel-blob-storage",
+    "homepage": "https://github.com/maize-tech/laravel-blob-storage",
     "license": "MIT",
     "authors": [
         {
@@ -44,12 +44,12 @@
     },
     "autoload": {
         "psr-4": {
-            "EnricoDeLazzari\\BlobStorage\\": "src/"
+            "Maize\\BlobStorage\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "EnricoDeLazzari\\BlobStorage\\Tests\\": "tests/",
+            "Maize\\BlobStorage\\Tests\\": "tests/",
             "Workbench\\App\\": "workbench/app/"
         }
     },
@@ -71,7 +71,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "EnricoDeLazzari\\BlobStorage\\BlobStorageServiceProvider"
+                "Maize\\BlobStorage\\BlobStorageServiceProvider"
             ]
         }
     },

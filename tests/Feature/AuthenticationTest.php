@@ -1,10 +1,10 @@
 <?php
 
-use EnricoDeLazzari\BlobStorage\Exceptions\EntraIdAuthenticationException;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\AcquireTokenRequest;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\GetBlob;
 use Illuminate\Support\Facades\Storage;
 use League\Flysystem\UnableToReadFile;
+use Maize\BlobStorage\Exceptions\EntraIdAuthenticationException;
+use Maize\BlobStorage\Saloon\Requests\AcquireTokenRequest;
+use Maize\BlobStorage\Saloon\Requests\GetBlob;
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\Request;

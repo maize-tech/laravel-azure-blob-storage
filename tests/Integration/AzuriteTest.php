@@ -1,12 +1,12 @@
 <?php
 
-use EnricoDeLazzari\BlobStorage\Credentials\SharedKeyCredentials;
-use EnricoDeLazzari\BlobStorage\Tests\TestCase;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Maize\BlobStorage\Credentials\SharedKeyCredentials;
+use Maize\BlobStorage\Tests\TestCase;
 
 /*
  * End-to-end tests against the Azurite emulator. Start it with:

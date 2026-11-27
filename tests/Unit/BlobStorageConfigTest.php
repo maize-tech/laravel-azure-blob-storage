@@ -1,7 +1,7 @@
 <?php
 
-use EnricoDeLazzari\BlobStorage\BlobStorageConfig;
-use EnricoDeLazzari\BlobStorage\Exceptions\InvalidConfiguration;
+use Maize\BlobStorage\BlobStorageConfig;
+use Maize\BlobStorage\Exceptions\InvalidConfiguration;
 
 it('detects shared key auth and builds the default endpoint', function () {
     $config = BlobStorageConfig::fromArray([

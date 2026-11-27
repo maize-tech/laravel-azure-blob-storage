@@ -1,7 +1,7 @@
 <?php
 
-use EnricoDeLazzari\BlobStorage\Credentials\SharedKeyCredentials;
 use GuzzleHttp\Psr7\Request;
+use Maize\BlobStorage\Credentials\SharedKeyCredentials;
 
 it('signs the canonical string with the account key', function () {
     $key = base64_encode('secret-key');

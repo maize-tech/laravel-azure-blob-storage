@@ -1,8 +1,8 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage;
+namespace Maize\BlobStorage;
 
-use EnricoDeLazzari\BlobStorage\Exceptions\InvalidConfiguration;
+use Maize\BlobStorage\Exceptions\InvalidConfiguration;
 
 /**
  * Normalized view of an "azure-blob" disk configuration.

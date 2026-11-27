@@ -1,24 +1,24 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage;
+namespace Maize\BlobStorage;
 
-use EnricoDeLazzari\BlobStorage\Credentials\Credentials;
-use EnricoDeLazzari\BlobStorage\Credentials\EntraIdCredentials;
-use EnricoDeLazzari\BlobStorage\Credentials\SasTokenCredentials;
-use EnricoDeLazzari\BlobStorage\Credentials\SharedKeyCredentials;
-use EnricoDeLazzari\BlobStorage\Flysystem\AzureBlobStorageAdapter;
-use EnricoDeLazzari\BlobStorage\Saloon\Connectors\BlobStorageConnector;
-use EnricoDeLazzari\BlobStorage\Saloon\Connectors\EntraIdConnector;
-use EnricoDeLazzari\BlobStorage\Services\BlobStorageClient;
-use EnricoDeLazzari\BlobStorage\Services\EntraIdTokenProvider;
-use EnricoDeLazzari\BlobStorage\Services\SharedAccessSignatureGenerator;
-use EnricoDeLazzari\BlobStorage\Services\UserDelegationKeyProvider;
 use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Arr;
 use League\Flysystem\Filesystem;
 use League\Flysystem\PathPrefixing\PathPrefixedAdapter;
 use League\Flysystem\ReadOnly\ReadOnlyFilesystemAdapter;
+use Maize\BlobStorage\Credentials\Credentials;
+use Maize\BlobStorage\Credentials\EntraIdCredentials;
+use Maize\BlobStorage\Credentials\SasTokenCredentials;
+use Maize\BlobStorage\Credentials\SharedKeyCredentials;
+use Maize\BlobStorage\Flysystem\AzureBlobStorageAdapter;
+use Maize\BlobStorage\Saloon\Connectors\BlobStorageConnector;
+use Maize\BlobStorage\Saloon\Connectors\EntraIdConnector;
+use Maize\BlobStorage\Services\BlobStorageClient;
+use Maize\BlobStorage\Services\EntraIdTokenProvider;
+use Maize\BlobStorage\Services\SharedAccessSignatureGenerator;
+use Maize\BlobStorage\Services\UserDelegationKeyProvider;
 
 /**
  * Builds "azure-blob" disks from their filesystems.php configuration.

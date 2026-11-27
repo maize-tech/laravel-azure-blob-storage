@@ -1,11 +1,11 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Services;
+namespace Maize\BlobStorage\Services;
 
-use EnricoDeLazzari\BlobStorage\Exceptions\EntraIdAuthenticationException;
-use EnricoDeLazzari\BlobStorage\Saloon\Connectors\EntraIdConnector;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\AcquireTokenRequest;
 use Illuminate\Contracts\Cache\Repository;
+use Maize\BlobStorage\Exceptions\EntraIdAuthenticationException;
+use Maize\BlobStorage\Saloon\Connectors\EntraIdConnector;
+use Maize\BlobStorage\Saloon\Requests\AcquireTokenRequest;
 use Throwable;
 
 /**

@@ -1,6 +1,6 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Saloon\Requests;
+namespace Maize\BlobStorage\Saloon\Requests;
 
 use Psr\Http\Message\StreamInterface;
 use Saloon\Contracts\Body\HasBody;

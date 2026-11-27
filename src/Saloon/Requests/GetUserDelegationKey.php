@@ -1,6 +1,6 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Saloon\Requests;
+namespace Maize\BlobStorage\Saloon\Requests;
 
 use DateTimeImmutable;
 use DateTimeInterface;

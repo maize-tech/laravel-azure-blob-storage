@@ -1,6 +1,6 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Credentials;
+namespace Maize\BlobStorage\Credentials;
 
 /**
  * @internal

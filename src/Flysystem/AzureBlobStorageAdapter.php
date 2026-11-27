@@ -1,10 +1,7 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Flysystem;
+namespace Maize\BlobStorage\Flysystem;
 
-use EnricoDeLazzari\BlobStorage\Data\BlobItem;
-use EnricoDeLazzari\BlobStorage\Data\BlobProperties;
-use EnricoDeLazzari\BlobStorage\Services\BlobStorageClient;
 use League\Flysystem\ChecksumAlgoIsNotSupported;
 use League\Flysystem\ChecksumProvider;
 use League\Flysystem\Config;
@@ -27,6 +24,9 @@ use League\Flysystem\UnableToSetVisibility;
 use League\Flysystem\UnableToWriteFile;
 use League\MimeTypeDetection\FinfoMimeTypeDetector;
 use League\MimeTypeDetection\MimeTypeDetector;
+use Maize\BlobStorage\Data\BlobItem;
+use Maize\BlobStorage\Data\BlobProperties;
+use Maize\BlobStorage\Services\BlobStorageClient;
 use Throwable;
 
 /**

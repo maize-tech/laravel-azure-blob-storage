@@ -1,6 +1,6 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Exceptions;
+namespace Maize\BlobStorage\Exceptions;
 
 use InvalidArgumentException;
 

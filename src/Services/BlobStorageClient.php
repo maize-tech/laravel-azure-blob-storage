@@ -1,29 +1,29 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Services;
+namespace Maize\BlobStorage\Services;
 
 use DateTimeImmutable;
 use DateTimeInterface;
-use EnricoDeLazzari\BlobStorage\Credentials\SasTokenCredentials;
-use EnricoDeLazzari\BlobStorage\Data\BlobItem;
-use EnricoDeLazzari\BlobStorage\Data\BlobProperties;
-use EnricoDeLazzari\BlobStorage\Data\UserDelegationKey;
-use EnricoDeLazzari\BlobStorage\Exceptions\BlobStorageException;
-use EnricoDeLazzari\BlobStorage\Exceptions\EntraIdAuthenticationException;
-use EnricoDeLazzari\BlobStorage\Saloon\Connectors\BlobStorageConnector;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\BlobPath;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\CopyBlob;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\DeleteBlob;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\GetBlob;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\GetBlobProperties;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\GetUserDelegationKey;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\ListBlobs;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\PutBlob;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\PutBlock;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\PutBlockList;
 use Generator;
 use GuzzleHttp\Psr7\StreamWrapper;
 use GuzzleHttp\Psr7\Utils;
+use Maize\BlobStorage\Credentials\SasTokenCredentials;
+use Maize\BlobStorage\Data\BlobItem;
+use Maize\BlobStorage\Data\BlobProperties;
+use Maize\BlobStorage\Data\UserDelegationKey;
+use Maize\BlobStorage\Exceptions\BlobStorageException;
+use Maize\BlobStorage\Exceptions\EntraIdAuthenticationException;
+use Maize\BlobStorage\Saloon\Connectors\BlobStorageConnector;
+use Maize\BlobStorage\Saloon\Requests\BlobPath;
+use Maize\BlobStorage\Saloon\Requests\CopyBlob;
+use Maize\BlobStorage\Saloon\Requests\DeleteBlob;
+use Maize\BlobStorage\Saloon\Requests\GetBlob;
+use Maize\BlobStorage\Saloon\Requests\GetBlobProperties;
+use Maize\BlobStorage\Saloon\Requests\GetUserDelegationKey;
+use Maize\BlobStorage\Saloon\Requests\ListBlobs;
+use Maize\BlobStorage\Saloon\Requests\PutBlob;
+use Maize\BlobStorage\Saloon\Requests\PutBlock;
+use Maize\BlobStorage\Saloon\Requests\PutBlockList;
 use Psr\Http\Message\StreamInterface;
 use Saloon\Exceptions\Request\RequestException;
 use Saloon\Http\Request;

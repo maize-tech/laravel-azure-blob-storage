@@ -1,8 +1,8 @@
 # Laravel Azure Blob Storage
 
-[![Latest Version on Packagist](https://img.shields.io/packagist/v/enricodelazzari/laravel-blob-storage.svg?style=flat-square)](https://packagist.org/packages/enricodelazzari/laravel-blob-storage)
-[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/enricodelazzari/laravel-blob-storage/run-tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/enricodelazzari/laravel-blob-storage/actions?query=workflow%3Arun-tests+branch%3Amain)
-[![Total Downloads](https://img.shields.io/packagist/dt/enricodelazzari/laravel-blob-storage.svg?style=flat-square)](https://packagist.org/packages/enricodelazzari/laravel-blob-storage)
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/maize-tech/laravel-blob-storage.svg?style=flat-square)](https://packagist.org/packages/maize-tech/laravel-blob-storage)
+[![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/maize-tech/laravel-blob-storage/run-tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/maize-tech/laravel-blob-storage/actions?query=workflow%3Arun-tests+branch%3Amain)
+[![Total Downloads](https://img.shields.io/packagist/dt/maize-tech/laravel-blob-storage.svg?style=flat-square)](https://packagist.org/packages/maize-tech/laravel-blob-storage)
 
 A Laravel filesystem driver for **Azure Blob Storage**. Use an Azure container exactly like an S3 bucket, through the `Storage` facade.
 
@@ -32,7 +32,7 @@ The package talks to the [Blob Storage REST API](https://learn.microsoft.com/res
 ## Installation
 
 ```bash
-composer require enricodelazzari/laravel-blob-storage
+composer require maize-tech/laravel-blob-storage
 ```
 
 The service provider is registered automatically.
@@ -198,7 +198,7 @@ Azure Blob Storage has no per-blob ACLs. Public access is set on the container. 
 ### Low level client
 
 ```php
-$client = Storage::disk('azure')->getClient(); // EnricoDeLazzari\BlobStorage\Services\BlobStorageClient
+$client = Storage::disk('azure')->getClient(); // Maize\BlobStorage\Services\BlobStorageClient
 
 $properties = $client->getBlobProperties('invoices/2026/001.pdf'); // etag, md5, metadata, ...
 ```

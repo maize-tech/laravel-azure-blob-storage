@@ -1,6 +1,6 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Saloon\Requests;
+namespace Maize\BlobStorage\Saloon\Requests;
 
 use Saloon\Contracts\Body\HasBody;
 use Saloon\Enums\Method;

@@ -1,8 +1,8 @@
 <?php
 
-use EnricoDeLazzari\BlobStorage\Credentials\Credentials;
-use EnricoDeLazzari\BlobStorage\Credentials\QueryString;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\BlobPath;
+use Maize\BlobStorage\Credentials\Credentials;
+use Maize\BlobStorage\Credentials\QueryString;
+use Maize\BlobStorage\Saloon\Requests\BlobPath;
 use Saloon\Http\Request;
 
 arch('it will not use debugging functions')
@@ -10,13 +10,13 @@ arch('it will not use debugging functions')
     ->each->not->toBeUsed();
 
 arch('requests are Saloon requests')
-    ->expect('EnricoDeLazzari\BlobStorage\Saloon\Requests')
+    ->expect('Maize\BlobStorage\Saloon\Requests')
     ->classes()
     ->toExtend(Request::class)
     ->ignoring(BlobPath::class);
 
 arch('credentials implement the contract')
-    ->expect('EnricoDeLazzari\BlobStorage\Credentials')
+    ->expect('Maize\BlobStorage\Credentials')
     ->classes()
     ->toImplement(Credentials::class)
     ->ignoring([

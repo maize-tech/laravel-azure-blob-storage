@@ -1,14 +1,14 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage;
+namespace Maize\BlobStorage;
 
-use EnricoDeLazzari\BlobStorage\Services\BlobStorageClient;
-use EnricoDeLazzari\BlobStorage\Services\SharedAccessSignatureGenerator;
 use GuzzleHttp\Psr7\Uri;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Traits\Conditionable;
 use League\Flysystem\FilesystemAdapter as FlysystemAdapter;
 use League\Flysystem\FilesystemOperator;
+use Maize\BlobStorage\Services\BlobStorageClient;
+use Maize\BlobStorage\Services\SharedAccessSignatureGenerator;
 use RuntimeException;
 
 /**

@@ -1,12 +1,12 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Services;
+namespace Maize\BlobStorage\Services;
 
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
-use EnricoDeLazzari\BlobStorage\Credentials\SharedKeyCredentials;
-use EnricoDeLazzari\BlobStorage\Exceptions\BlobStorageException;
+use Maize\BlobStorage\Credentials\SharedKeyCredentials;
+use Maize\BlobStorage\Exceptions\BlobStorageException;
 
 /**
  * Generates blob-scoped Shared Access Signatures:

@@ -1,14 +1,14 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Services;
+namespace Maize\BlobStorage\Services;
 
 use DateInterval;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
-use EnricoDeLazzari\BlobStorage\Data\UserDelegationKey;
-use EnricoDeLazzari\BlobStorage\Exceptions\BlobStorageException;
 use Illuminate\Contracts\Cache\Repository;
+use Maize\BlobStorage\Data\UserDelegationKey;
+use Maize\BlobStorage\Exceptions\BlobStorageException;
 
 /**
  * Fetches and caches user delegation keys, so that generating temporary URLs with

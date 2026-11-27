@@ -1,6 +1,6 @@
 <?php
 
-use EnricoDeLazzari\BlobStorage\Tests\TestCase;
+use Maize\BlobStorage\Tests\TestCase;
 
 uses(TestCase::class)->in(__DIR__);
 

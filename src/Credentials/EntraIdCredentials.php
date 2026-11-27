@@ -1,8 +1,8 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Credentials;
+namespace Maize\BlobStorage\Credentials;
 
-use EnricoDeLazzari\BlobStorage\Services\EntraIdTokenProvider;
+use Maize\BlobStorage\Services\EntraIdTokenProvider;
 use Psr\Http\Message\RequestInterface;
 
 /**

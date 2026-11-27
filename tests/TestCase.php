@@ -1,8 +1,8 @@
 <?php
 
-namespace EnricoDeLazzari\BlobStorage\Tests;
+namespace Maize\BlobStorage\Tests;
 
-use EnricoDeLazzari\BlobStorage\BlobStorageServiceProvider;
+use Maize\BlobStorage\BlobStorageServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 use Saloon\Http\Faking\MockClient;
 

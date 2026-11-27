@@ -1,8 +1,8 @@
 <?php
 
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\AcquireTokenRequest;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\GetUserDelegationKey;
 use Illuminate\Support\Facades\Storage;
+use Maize\BlobStorage\Saloon\Requests\AcquireTokenRequest;
+use Maize\BlobStorage\Saloon\Requests\GetUserDelegationKey;
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 

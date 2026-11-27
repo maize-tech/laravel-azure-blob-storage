@@ -1,13 +1,13 @@
 <?php
 
-use EnricoDeLazzari\BlobStorage\AzureBlobStorageFilesystemAdapter;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\DeleteBlob;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\GetBlob;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\GetBlobProperties;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\ListBlobs;
-use EnricoDeLazzari\BlobStorage\Saloon\Requests\PutBlob;
 use Illuminate\Support\Facades\Storage;
 use League\Flysystem\UnableToWriteFile;
+use Maize\BlobStorage\AzureBlobStorageFilesystemAdapter;
+use Maize\BlobStorage\Saloon\Requests\DeleteBlob;
+use Maize\BlobStorage\Saloon\Requests\GetBlob;
+use Maize\BlobStorage\Saloon\Requests\GetBlobProperties;
+use Maize\BlobStorage\Saloon\Requests\ListBlobs;
+use Maize\BlobStorage\Saloon\Requests\PutBlob;
 use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 use Saloon\Http\Request;
