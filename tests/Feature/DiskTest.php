@@ -160,3 +160,28 @@ it('applies the root to paths and urls', function () {
 
     expect(Storage::disk('azure')->url('a.txt'))->toBe('https://myaccount.blob.core.windows.net/files/tenant-1/a.txt');
 });
+
+it('applies the prefix option to paths and urls', function () {
+    config()->set('filesystems.disks.azure.prefix', 'tenant-2');
+
+    $mock = MockClient::global([PutBlob::class => MockResponse::make('', 201)]);
+
+    Storage::disk('azure')->put('a.txt', 'x');
+
+    $mock->assertSent(fn (Request $request, Response $response) => $response->getPsrRequest()->getUri()->getPath() === '/files/tenant-2/a.txt');
+
+    expect(Storage::disk('azure')->url('a.txt'))->toBe('https://myaccount.blob.core.windows.net/files/tenant-2/a.txt');
+});
+
+it('rejects writes on read-only disks', function () {
+    config()->set('filesystems.disks.azure.read-only', true);
+    config()->set('filesystems.disks.azure.throw', true);
+
+    $mock = MockClient::global([PutBlob::class => MockResponse::make('', 201)]);
+
+    try {
+        Storage::disk('azure')->put('a.txt', 'x');
+    } finally {
+        $mock->assertNothingSent();
+    }
+})->throws(UnableToWriteFile::class);

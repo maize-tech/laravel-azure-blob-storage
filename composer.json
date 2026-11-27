@@ -31,9 +31,11 @@
         "spatie/laravel-package-tools": "^1.16"
     },
     "require-dev": {
-        "laravel/pint": "^1.14",
-        "nunomaduro/collision": "^8.8",
         "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.14",
+        "league/flysystem-path-prefixing": "^3.25",
+        "league/flysystem-read-only": "^3.25",
+        "nunomaduro/collision": "^8.8",
         "orchestra/testbench": "^11.0.0||^10.0.0||^9.0.0",
         "pestphp/pest": "^4.0",
         "pestphp/pest-plugin-arch": "^4.0",
@@ -41,6 +43,10 @@
         "phpstan/extension-installer": "^1.4",
         "phpstan/phpstan-deprecation-rules": "^2.0",
         "phpstan/phpstan-phpunit": "^2.0"
+    },
+    "suggest": {
+        "league/flysystem-read-only": "Required to use the \"read-only\" disk option (^3.25).",
+        "league/flysystem-path-prefixing": "Required to use the \"prefix\" disk option (^3.25)."
     },
     "autoload": {
         "psr-4": {
