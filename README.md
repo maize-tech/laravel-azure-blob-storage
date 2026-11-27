@@ -2,6 +2,7 @@
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/maize-tech/laravel-blob-storage.svg?style=flat-square)](https://packagist.org/packages/maize-tech/laravel-blob-storage)
 [![GitHub Tests Action Status](https://img.shields.io/github/actions/workflow/status/maize-tech/laravel-blob-storage/run-tests.yml?branch=main&label=tests&style=flat-square)](https://github.com/maize-tech/laravel-blob-storage/actions?query=workflow%3Arun-tests+branch%3Amain)
+[![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/maize-tech/laravel-blob-storage/fix-php-code-style-issues.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/maize-tech/laravel-blob-storage/actions?query=workflow%3A"Fix+PHP+code+style+issues"+branch%3Amain)
 [![Total Downloads](https://img.shields.io/packagist/dt/maize-tech/laravel-blob-storage.svg?style=flat-square)](https://packagist.org/packages/maize-tech/laravel-blob-storage)
 
 A Laravel filesystem driver for **Azure Blob Storage**. Use an Azure container exactly like an S3 bucket, through the `Storage` facade.
