@@ -63,5 +63,11 @@ jobs:
       - name: List Installed Dependencies
         run: composer show -D
 
+      - name: Start Azurite (Azure Blob Storage emulator)
+        if: runner.os == 'Linux'
+        run: |
+          npx --yes azurite-blob --silent --inMemoryPersistence --blobHost 127.0.0.1 --blobPort 10000 &
+          npx --yes wait-on --timeout 60000 tcp:127.0.0.1:10000
+
       - name: Execute tests
         run: vendor/bin/pest --ci
