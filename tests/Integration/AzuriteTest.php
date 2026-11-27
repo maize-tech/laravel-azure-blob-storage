@@ -10,7 +10,7 @@ use Maize\BlobStorage\Tests\TestCase;
 
 /*
  * End-to-end tests against the Azurite emulator. Start it with:
- *   npx azurite-blob --inMemoryPersistence --blobHost 127.0.0.1 --blobPort 10000
+ *   npx --package=azurite azurite-blob --inMemoryPersistence --blobHost 127.0.0.1 --blobPort 10000
  */
 
 beforeEach(function () {

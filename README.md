@@ -213,7 +213,7 @@ composer test
 The integration tests run against [Azurite](https://github.com/Azure/Azurite) and are skipped when it is not running:
 
 ```bash
-npx azurite-blob --inMemoryPersistence --blobHost 127.0.0.1 --blobPort 10000
+npx --package=azurite azurite-blob --inMemoryPersistence --blobHost 127.0.0.1 --blobPort 10000
 composer test
 ```
 
