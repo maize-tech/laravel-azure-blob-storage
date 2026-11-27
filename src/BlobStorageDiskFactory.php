@@ -100,7 +100,6 @@ class BlobStorageDiskFactory
             default => new EntraIdCredentials(new EntraIdTokenProvider(
                 connector: new EntraIdConnector((string) $config->tenantId, $config->authorityHost),
                 cache: $cache,
-                tenantId: (string) $config->tenantId,
                 clientId: (string) $config->clientId,
                 clientSecret: (string) $config->clientSecret,
             )),

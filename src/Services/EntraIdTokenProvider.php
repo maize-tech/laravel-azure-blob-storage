@@ -9,8 +9,8 @@ use Maize\BlobStorage\Saloon\Requests\AcquireTokenRequest;
 use Throwable;
 
 /**
- * Acquires (and caches) OAuth 2.0 access tokens for Azure Storage through the
- * Microsoft Entra ID client credentials flow.
+ * Acquires OAuth 2.0 access tokens for Azure Storage through the Microsoft
+ * Entra ID client credentials flow. Tokens are cached by the Saloon cache plugin.
  */
 class EntraIdTokenProvider
 {
@@ -19,68 +19,46 @@ class EntraIdTokenProvider
     public function __construct(
         protected readonly EntraIdConnector $connector,
         protected readonly Repository $cache,
-        protected readonly string $tenantId,
         protected readonly string $clientId,
         #[\SensitiveParameter]
         protected readonly string $clientSecret,
-        protected readonly int $expiryMargin = 300,
+        protected readonly int $cacheTtl = 3300, // 55 minutes (tokens are valid for 60 to 90 minutes)
     ) {}
 
     public function getAccessToken(): string
     {
-        $cached = $this->cache->get($this->cacheKey());
-
-        if (is_string($cached) && $cached !== '') {
-            return $cached;
-        }
-
-        [$token, $expiresIn] = $this->requestToken();
-
-        $ttl = $expiresIn - $this->expiryMargin;
-
-        if ($ttl > 0) {
-            $this->cache->put($this->cacheKey(), $token, $ttl);
-        }
-
-        return $token;
-    }
-
-    public function clearToken(): void
-    {
-        $this->cache->forget($this->cacheKey());
-    }
-
-    public function cacheKey(): string
-    {
-        return 'blob-storage:entra-id-token:'.hash('sha256', implode('|', [$this->tenantId, $this->clientId, self::SCOPE]));
-    }
-
-    /**
-     * @return array{0: string, 1: int}
-     */
-    protected function requestToken(): array
-    {
         try {
-            $response = $this->connector->send(new AcquireTokenRequest(
-                clientId: $this->clientId,
-                clientSecret: $this->clientSecret,
-                scope: self::SCOPE,
-            ));
-
-            $token = $response->json('access_token');
-
-            if (! is_string($token) || $token === '') {
-                throw new EntraIdAuthenticationException('No access token in the Microsoft Entra ID response.');
-            }
-
-            return [$token, (int) ($response->json('expires_in') ?? 3600)];
-        } catch (EntraIdAuthenticationException $e) {
-            throw $e;
+            $token = $this->connector->send($this->request())->json('access_token');
         } catch (Throwable $e) {
             throw new EntraIdAuthenticationException(
                 "Failed to acquire an Azure Storage access token from Microsoft Entra ID: {$e->getMessage()}",
                 previous: $e,
             );
         }
+
+        if (! is_string($token) || $token === '') {
+            throw new EntraIdAuthenticationException('No access token in the Microsoft Entra ID response.');
+        }
+
+        return $token;
+    }
+
+    /**
+     * Forget the cached token, so that the next request acquires a new one.
+     */
+    public function clearToken(): void
+    {
+        $this->request()->clearCache($this->connector);
+    }
+
+    protected function request(): AcquireTokenRequest
+    {
+        return new AcquireTokenRequest(
+            cache: $this->cache,
+            clientId: $this->clientId,
+            clientSecret: $this->clientSecret,
+            scope: self::SCOPE,
+            cacheTtl: $this->cacheTtl,
+        );
     }
 }
