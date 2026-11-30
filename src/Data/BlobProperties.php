@@ -34,7 +34,7 @@ final readonly class BlobProperties
 
         $header = function (string $name) use ($response): ?string {
             $value = $response->header($name);
-            $value = is_array($value) ? ($value[0] ?? null) : $value;
+            $value = is_array($value) ? array_first($value) : $value;
 
             return $value === null || $value === '' ? null : (string) $value;
         };

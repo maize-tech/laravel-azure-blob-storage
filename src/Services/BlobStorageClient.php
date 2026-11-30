@@ -175,7 +175,7 @@ class BlobStorageClient
         $response = $this->send(new CopyBlob($this->container, $destination, $sourceUrl));
 
         $status = $response->header('x-ms-copy-status');
-        $status = is_array($status) ? ($status[0] ?? null) : $status;
+        $status = is_array($status) ? array_first($status) : $status;
         $deadline = time() + $this->copyPollingTimeout;
 
         while ($status === 'pending') {

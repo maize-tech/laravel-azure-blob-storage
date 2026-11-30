@@ -20,7 +20,7 @@ class BlobStorageException extends RuntimeException
     public static function fromResponse(Response $response, ?Throwable $previous = null): self
     {
         $errorCode = $response->header('x-ms-error-code');
-        $errorCode = is_array($errorCode) ? ($errorCode[0] ?? null) : $errorCode;
+        $errorCode = is_array($errorCode) ? array_first($errorCode) : $errorCode;
         $message = null;
 
         $body = $response->body();
