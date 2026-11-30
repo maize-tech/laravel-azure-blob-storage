@@ -5,9 +5,19 @@
 [![GitHub Code Style Action Status](https://img.shields.io/github/actions/workflow/status/maize-tech/laravel-azure-blob-storage/fix-php-code-style-issues.yml?branch=main&label=code%20style&style=flat-square)](https://github.com/maize-tech/laravel-azure-blob-storage/actions?query=workflow%3A"Fix+PHP+code+style+issues"+branch%3Amain)
 [![Total Downloads](https://img.shields.io/packagist/dt/maize-tech/laravel-azure-blob-storage.svg?style=flat-square)](https://packagist.org/packages/maize-tech/laravel-azure-blob-storage)
 
-A Laravel filesystem driver for **Azure Blob Storage**. Use an Azure container exactly like an S3 bucket, through the `Storage` facade.
+Easily use Azure Blob Storage as a Laravel filesystem disk.
 
-The package talks to the [Blob Storage REST API](https://learn.microsoft.com/rest/api/storageservices/blob-service-rest-api) directly through [Saloon](https://docs.saloon.dev). It does not depend on the retired `microsoft/azure-storage-*` PHP SDK.
+This package adds an `azure-blob` driver to the `Storage` facade, so you can work with an Azure container exactly like you would with an S3 bucket. It talks to the [Blob Storage REST API](https://learn.microsoft.com/rest/api/storageservices/blob-service-rest-api) directly through [Saloon](https://docs.saloon.dev), without depending on the retired `microsoft/azure-storage-*` PHP SDK.
+
+```php
+use Illuminate\Support\Facades\Storage;
+
+Storage::disk('azure')->put('invoices/2026/001.pdf', $pdf);
+
+Storage::disk('azure')->temporaryUrl('invoices/2026/001.pdf', now()->addMinutes(15));
+```
+
+If you come from AWS S3, this is how the concepts map:
 
 | AWS S3 | Azure Blob Storage |
 |---|---|
@@ -16,34 +26,21 @@ The package talks to the [Blob Storage REST API](https://learn.microsoft.com/res
 | Access key / secret | Account key, SAS token or Microsoft Entra ID app |
 | Presigned URL | SAS URL |
 
-## Features
-
-- Laravel `Storage` disk (`azure-blob` driver) built on Flysystem v3.
-- Three ways to authenticate:
-  - **Shared Key**: storage account name and access key, or a connection string.
-  - **SAS token**: a pre-generated Shared Access Signature.
-  - **Microsoft Entra ID**: an App Registration with tenant id, client id and client secret, using the OAuth 2.0 client credentials flow. Tokens are cached automatically.
-- `url()`, `temporaryUrl()` and `temporaryUploadUrl()`:
-  - With an account key they are signed as a service SAS.
-  - With Entra ID they are signed as a user delegation SAS. The delegation key is cached.
-- Large files are uploaded in chunks through `writeStream` / `putFile` (Put Block + Put Block List), so they are never loaded fully in memory. Downloads with `readStream` are streamed too.
-- Directory listings (also recursive), copy, move, checksum, the `root` and `prefix` options, and read-only disks.
-- Custom endpoints, for [Azurite](https://learn.microsoft.com/azure/storage/common/storage-use-azurite), sovereign clouds or custom domains.
-
 ## Installation
+
+You can install the package via composer:
 
 ```bash
 composer require maize-tech/laravel-azure-blob-storage
 ```
 
-The service provider is registered automatically.
+The service provider is registered automatically and the package has no config file to publish.
 
-## Configuration
-
-Add a disk to `config/filesystems.php`:
+Add a disk to your `config/filesystems.php` file:
 
 ```php
 'disks' => [
+    // ... other disks
 
     'azure' => [
         'driver' => 'azure-blob',
@@ -70,22 +67,38 @@ Add a disk to `config/filesystems.php`:
         'root' => '',
         'throw' => false,
     ],
-
 ],
 ```
 
-The authentication method is picked from the credentials you set. Set `auth` to `shared_key`, `sas` or `entra_id` to choose one explicitly.
+The authentication method is picked from the credentials you set. Set the `auth` option to `shared_key`, `sas` or `entra_id` to choose one explicitly.
+
+## Configuration
 
 ### Shared Key
 
+Add the storage account name and one of its access keys to your `.env` file:
+
 ```dotenv
 FILESYSTEM_DISK=azure
+
 AZURE_STORAGE_ACCOUNT=mystorageaccount
 AZURE_STORAGE_CONTAINER=uploads
 AZURE_STORAGE_KEY=base64-account-key==
 ```
 
-You find the key in the Azure portal under *Storage account → Security + networking → Access keys*.
+You can find the key in the Azure portal under *Storage account → Security + networking → Access keys*.
+
+### SAS token
+
+```dotenv
+AZURE_STORAGE_ACCOUNT=mystorageaccount
+AZURE_STORAGE_CONTAINER=uploads
+AZURE_STORAGE_SAS_TOKEN="sv=2022-11-02&sr=c&sp=racwdl&se=...&sig=..."
+```
+
+The token needs the permissions for the operations you use: `r` read, `a`/`c`/`w` write, `d` delete, `l` list.
+
+A SAS token cannot sign new URLs, so `temporaryUrl()` and `temporaryUploadUrl()` are not available with this method.
 
 ### Microsoft Entra ID
 
@@ -97,27 +110,34 @@ AZURE_CLIENT_ID=00000000-0000-0000-0000-000000000000
 AZURE_CLIENT_SECRET=your-client-secret
 ```
 
-The App Registration needs a data-plane role on the storage account or container, such as **Storage Blob Data Contributor**. A management role like *Contributor* is **not** enough.
+The package uses the OAuth 2.0 client credentials flow. The App Registration needs a data-plane role on the storage account or container, such as **Storage Blob Data Contributor**: a management role like *Contributor* is **not** enough.
 
-Access tokens are cached for 55 minutes (tokens are valid for at least 60 minutes) with the [Saloon cache plugin](https://docs.saloon.dev/installable-plugins/caching-responses), in the default cache store. Use `cache_store` to pick another store. If a token gets revoked, clear it so the next request acquires a new one:
+Access tokens are cached for 55 minutes with the [Saloon cache plugin](https://docs.saloon.dev/installable-plugins/caching-responses), in the default cache store. Use the `cache_store` option to pick another store.
+
+If a token gets revoked, you can clear it so the next request acquires a new one:
 
 ```php
+use Illuminate\Support\Facades\Storage;
+
 Storage::disk('azure')->getClient()->getConnector()->getCredentials()->tokenProvider->clearToken();
 ```
 
-For sovereign clouds, set `authority_host` (for example `https://login.microsoftonline.us`) together with the matching `endpoint`.
+For sovereign clouds, set the `authority_host` option (for example `https://login.microsoftonline.us`) together with the matching `endpoint`.
 
-### SAS token
+### Custom endpoints
 
-```dotenv
-AZURE_STORAGE_ACCOUNT=mystorageaccount
-AZURE_STORAGE_CONTAINER=uploads
-AZURE_STORAGE_SAS_TOKEN="sv=2022-11-02&sr=c&sp=racwdl&se=...&sig=..."
+Use the `endpoint` option to target [Azurite](https://learn.microsoft.com/azure/storage/common/storage-use-azurite), a sovereign cloud or a custom domain. When `account` is not set, the account name is read from the endpoint:
+
+```php
+'azurite' => [
+    'driver' => 'azure-blob',
+    'endpoint' => 'http://127.0.0.1:10000/devstoreaccount1',
+    'key' => env('AZURITE_KEY'),
+    'container' => 'uploads',
+],
 ```
 
-The token needs the permissions for the operations you use: `r` read, `a`/`c`/`w` write, `d` delete, `l` list. A SAS token cannot sign new URLs, so `temporaryUrl()` is not available with this method.
-
-### All options
+### Available options
 
 | Option | Description | Default |
 |---|---|---|
@@ -136,11 +156,15 @@ The token needs the permissions for the operations you use: `r` read, `a`/`c`/`w
 | `upload_chunk_size` | Block size in bytes for stream uploads | `8388608` (8 MiB) |
 | `timeout`, `connect_timeout` | HTTP timeouts in seconds | `60`, `10` |
 | `cache_store` | Cache store for tokens and delegation keys | default store |
-| `throw`, `read-only`, `prefix` | Standard Laravel disk options (`read-only` and `prefix` need `league/flysystem-read-only` / `league/flysystem-path-prefixing`, as in Laravel) | |
+| `throw`, `read-only`, `prefix` | Standard Laravel disk options | |
+
+As in Laravel, the `read-only` and `prefix` options require the `league/flysystem-read-only` and `league/flysystem-path-prefixing` packages.
 
 ## Usage
 
-Use it like any other Laravel disk:
+### Basic
+
+Once configured, you can use the disk like any other Laravel disk:
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -148,26 +172,42 @@ use Illuminate\Support\Facades\Storage;
 $disk = Storage::disk('azure');
 
 $disk->put('invoices/2026/001.pdf', $pdf);
-$disk->putFile('avatars', $request->file('avatar'));     // streamed upload
-$disk->writeStream('backups/db.sql.gz', fopen($path, 'r'));
 
 $contents = $disk->get('invoices/2026/001.pdf');
-$stream = $disk->readStream('backups/db.sql.gz');
 
 $disk->exists('invoices/2026/001.pdf');
 $disk->size('invoices/2026/001.pdf');
 $disk->lastModified('invoices/2026/001.pdf');
 $disk->mimeType('invoices/2026/001.pdf');
-
-$disk->files('invoices');          // ['invoices/readme.txt']
-$disk->allFiles('invoices');       // recursive
-$disk->directories('invoices');    // ['invoices/2026']
+$disk->checksum('invoices/2026/001.pdf');
 
 $disk->copy('a.txt', 'b.txt');
 $disk->move('b.txt', 'archive/b.txt');
 $disk->delete('archive/b.txt');
+```
+
+### Directories
+
+```php
+$disk->files('invoices');          // ['invoices/readme.txt']
+$disk->allFiles('invoices');       // recursive
+$disk->directories('invoices');    // ['invoices/2026']
+
 $disk->deleteDirectory('invoices/2025');
 ```
+
+### Large files
+
+Streams are uploaded in blocks (Put Block + Put Block List) and downloaded as streams, so large files are never loaded fully in memory:
+
+```php
+$disk->putFile('avatars', $request->file('avatar'));
+$disk->writeStream('backups/db.sql.gz', fopen($path, 'r'));
+
+$stream = $disk->readStream('backups/db.sql.gz');
+```
+
+The block size can be changed with the `upload_chunk_size` option.
 
 ### Blob properties and metadata
 
@@ -180,29 +220,40 @@ $disk->put('report.pdf', $pdf, [
 ]);
 ```
 
-### URLs
+### Public URLs
+
+The container must allow anonymous read access, or you can set the `url` option to a CDN:
 
 ```php
-// Public URL (the container must allow anonymous read access, or use a CDN)
 $disk->url('images/logo.png');
+```
 
-// Signed, time-limited download URL (SAS)
+### Temporary URLs
+
+Temporary URLs are signed, time-limited SAS URLs:
+
+```php
 $disk->temporaryUrl('invoices/2026/001.pdf', now()->addMinutes(15), [
     'ResponseContentDisposition' => 'attachment; filename="invoice.pdf"',
     'ResponseContentType' => 'application/pdf',
 ]);
+```
 
-// Signed upload URL: the client sends a PUT with the returned headers
+You can also create a signed upload URL: the client must send a `PUT` request with the returned headers.
+
+```php
 ['url' => $url, 'headers' => $headers] = $disk->temporaryUploadUrl('uploads/video.mp4', now()->addMinutes(30));
 ```
 
-With Entra ID credentials, temporary URLs are user delegation SAS and are valid for at most 7 days.
+With an account key they are signed as a service SAS. With Entra ID credentials they are signed as a user delegation SAS: the delegation key is cached and the URLs are valid for at most 7 days.
 
 ### Visibility
 
-Azure Blob Storage has no per-blob ACLs. Public access is set on the container. `setVisibility()` and `getVisibility()` throw an exception, and the `visibility` option of `put()` is ignored.
+Azure Blob Storage has no per-blob ACLs: public access is set on the container. `setVisibility()` and `getVisibility()` throw an exception, and the `visibility` option of `put()` is ignored.
 
 ### Low level client
+
+You can access the underlying client to read the blob properties:
 
 ```php
 $client = Storage::disk('azure')->getClient(); // Maize\BlobStorage\Services\BlobStorageClient
@@ -220,12 +271,19 @@ The integration tests run against [Azurite](https://github.com/Azure/Azurite) an
 
 ```bash
 npx --package=azurite azurite-blob --inMemoryPersistence --blobHost 127.0.0.1 --blobPort 10000
-composer test
 ```
 
 ## Changelog
 
 Please see [CHANGELOG](CHANGELOG.md) for more information on what has changed recently.
+
+## Contributing
+
+Please see [CONTRIBUTING](https://github.com/maize-tech/.github/blob/main/CONTRIBUTING.md) for details.
+
+## Security Vulnerabilities
+
+Please review [our security policy](https://github.com/maize-tech/.github/security/policy) on how to report security vulnerabilities.
 
 ## Credits
 
