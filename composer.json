@@ -1,5 +1,5 @@
 {
-    "name": "maize-tech/laravel-blob-storage",
+    "name": "maize-tech/laravel-azure-blob-storage",
     "description": "Laravel filesystem driver for Azure Blob Storage, built on the Blob Storage REST API",
     "keywords": [
         "laravel",
@@ -11,7 +11,7 @@
         "flysystem",
         "entra-id"
     ],
-    "homepage": "https://github.com/maize-tech/laravel-blob-storage",
+    "homepage": "https://github.com/maize-tech/laravel-azure-blob-storage",
     "license": "MIT",
     "authors": [
         {
