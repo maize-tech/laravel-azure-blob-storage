@@ -13,7 +13,7 @@ class BlobStorageServiceProvider extends PackageServiceProvider
 
     public function configurePackage(Package $package): void
     {
-        $package->name('laravel-blob-storage');
+        $package->name('laravel-azure-blob-storage');
     }
 
     public function packageRegistered(): void
